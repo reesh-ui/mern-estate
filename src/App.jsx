@@ -1,9 +1,21 @@
-function App() {
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import SignIn from './pages/signin';
+import SignUp from './pages/signUp';
+import Profile from './pages/profile';
+import About from './pages/About';
+
+
+export default function App() {
   return (
-    <h1 className="text-red-500 text-5xl font-bold">
-      App
-    </h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
